@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<title>MuscleLog — 画面プレビュー</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="筋トレ記録アプリ MuscleLog のアプリ画面インタラクティブモックアップ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MuscleLog — アプリ画面プレビュー">
+<meta property="og:description" content="筋トレ記録アプリ MuscleLog のアプリ画面インタラクティブモックアップ。">
+<meta property="og:image" content="https://calpis856.github.io/musclelog-pr-site/promo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calpis856.github.io/musclelog-pr-site/promo.png">
+<style>
+  @font-face {
+    font-family: 'DigitFace';
+    src: local('SF Mono'), local('Menlo');
+  }
+
+  :root {
+    --studio-bg: #eef1f8;
+    --studio-bg-2: #e2e7f4;
+    --studio-ink: #1b2033;
+    --studio-sub: #5a6178;
+    --studio-line: #d3d9ec;
+    --studio-card: #ffffff;
+    --brand: #0a6cff;
+    --brand-soft: #64a6ff;
+
+    --app-bg: #ffffff;
+    --app-surface: #f0f5ff;
+    --app-ink: #14182a;
+    --app-sub: #6b7290;
+    --app-accent: #0a6cff;
+    --app-accent-soft: #64a6ff;
+    --app-line: #e2e8fb;
+    --app-shadow: rgba(20, 30, 70, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --studio-bg: #0c0e16;
+      --studio-bg-2: #10131f;
+      --studio-ink: #eef0fb;
+      --studio-sub: #9aa0c0;
+      --studio-line: #262b42;
+      --studio-card: #151827;
+    }
+  }
+  :root[data-theme="dark"] {
+    --studio-bg: #0c0e16;
+    --studio-bg-2: #10131f;
+    --studio-ink: #eef0fb;
+    --studio-sub: #9aa0c0;
+    --studio-line: #262b42;
+    --studio-card: #151827;
+  }
+  :root[data-theme="light"] {
+    --studio-bg: #eef1f8;
+    --studio-bg-2: #e2e7f4;
+    --studio-ink: #1b2033;
+    --studio-sub: #5a6178;
+    --studio-line: #d3d9ec;
+    --studio-card: #ffffff;
+  }
+
+  /* app (phone content) theme tokens — independent toggle, mirrors the actual asset catalog */
+  .phone[data-app-theme="light"] {
+    --app-bg: #ffffff;
+    --app-surface: #f0f5ff;
+    --app-ink: #14182a;
+    --app-sub: #6b7290;
+    --app-accent: #0a6cff;
+    --app-accent-soft: #64a6ff;
+    --app-line: #e2e8fb;
+    --app-shadow: rgba(20, 30, 70, 0.12);
+  }
+  .phone[data-app-theme="dark"] {
+    --app-bg: #0b0f1a;
+    --app-surface: #1c2333;
+    --app-ink: #eef1fb;
+    --app-sub: #99a1c4;
+    --app-accent: #4c9cff;
+    --app-accent-soft: #7fb8ff;
+    --app-line: #2a3250;
+    --app-shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: -apple-system, "SF Pro Text", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 15% -10%, var(--studio-bg-2), transparent 60%),
+      var(--studio-bg);
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 28px 80px;
+  }
+
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--studio-line);
+    padding-bottom: 28px;
+  }
+  .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    max-width: 62ch;
+    color: var(--studio-sub);
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .masthead .meta {
+    text-align: right;
+    color: var(--studio-sub);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+  .meta strong { color: var(--studio-ink); font-weight: 600; }
+
+  .notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--studio-card);
+    border: 1px solid var(--studio-line);
+    border-left: 3px solid var(--brand);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 44px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--studio-sub);
+  }
+  .notice b { color: var(--studio-ink); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 320px) 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; justify-items: center; }
+  }
+
+  /* ---------- device frame ---------- */
+  .device-wrap {
+    position: sticky;
+    top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  @media (max-width: 860px) { .device-wrap { position: static; } }
+
+  .phone {
+    width: 300px;
+    height: 626px;
+    border-radius: 46px;
+    padding: 12px;
+    background: linear-gradient(160deg, #3a3f52, #14161f 55%, #05060a);
+    box-shadow:
+      0 30px 60px -20px rgba(10, 14, 30, 0.55),
+      0 0 0 1px rgba(255,255,255,0.04) inset;
+    position: relative;
+  }
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--app-bg);
+    border-radius: 36px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background .25s ease;
+  }
+  .island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92px;
+    height: 24px;
+    background: #05060a;
+    border-radius: 14px;
+    z-index: 5;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px 2px;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--app-ink);
+    flex-shrink: 0;
+  }
+  .status-bar .icons { display: flex; gap: 5px; align-items: center; opacity: .9; }
+
+  .screen-nav-title {
+    padding: 6px 18px 10px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--app-ink);
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 14px 10px;
+    scrollbar-width: none;
+  }
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  .tabbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--app-line);
+    background: color-mix(in srgb, var(--app-bg) 88%, var(--app-ink) 4%);
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    all: unset;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--app-sub);
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: color .15s ease;
+  }
+  .tab-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .tab-btn.active { color: var(--app-accent); }
+  .tab-btn:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 2px; }
+
+  /* ---------- generic app content styles ---------- */
+  .card {
+    background: var(--app-surface);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--app-ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .card h3 small { font-weight: 500; font-size: 11.5px; color: var(--app-sub); }
+
+  .set-table { width: 100%; border-collapse: collapse; }
+  .set-table th {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--app-sub);
+    text-align: left;
+    padding-bottom: 5px;
+  }
+  .set-table td {
+    font-size: 13px;
+    color: var(--app-ink);
+    padding: 5px 0;
+    font-variant-numeric: tabular-nums;
+    border-top: 1px solid var(--app-line);
+  }
+  .set-table td.num { color: var(--app-sub); width: 30px; }
+  .pill-input {
+    display: inline-block;
+    background: var(--app-bg);
+    border: 1px solid var(--app-line);
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    min-width: 34px;
+    text-align: center;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: none;
+    margin-bottom: 9px;
+    cursor: default;
+  }
+  .btn svg { width: 15px; height: 15px; }
+  .btn-primary { background: var(--app-accent); color: white; }
+  .btn-secondary { background: transparent; color: var(--app-accent); border: 1.4px solid var(--app-accent); }
+  .btn-ghost {
+    background: none; border: none; color: var(--app-accent);
+    font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: default;
+  }
+
+  .pr-toast {
+    background: var(--app-accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 999px;
+    padding: 7px 12px;
+    margin: 2px 0 12px;
+  }
+
+  /* tip cards: weight suggestion / on-this-day motivation */
+  .tip-card {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+    margin-bottom: 10px;
+  }
+  .tip-card.success { background: color-mix(in srgb, #2fb35c 14%, transparent); }
+  .tip-card .glyph { font-size: 14px; line-height: 1.3; flex-shrink: 0; }
+  .tip-card .main { font-size: 11.5px; font-weight: 700; color: var(--app-ink); line-height: 1.35; }
+  .tip-card.success .main { color: #1f8a45; }
+  .tip-card .sub { font-size: 10.5px; color: var(--app-sub); margin-top: 1px; }
+
+  .btn-row { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+
+  /* gamification */
+  .level-card .lv-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .level-card .lv-num { font-size: 22px; font-weight: 800; color: var(--app-accent); line-height: 1; }
+  .level-card .lv-xp { font-size: 10.5px; color: var(--app-sub); margin-top: 3px; }
+  .level-card .streak { text-align: center; }
+  .level-card .streak .fire { font-size: 16px; font-weight: 800; color: var(--app-ink); }
+  .level-card .streak .lbl { font-size: 9.5px; color: var(--app-sub); }
+  .xp-bar { height: 7px; border-radius: 999px; background: var(--app-line); overflow: hidden; margin-bottom: 12px; }
+  .xp-bar-fill { height: 100%; background: var(--app-accent); border-radius: 999px; }
+  .titles-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .title-chip {
+    flex-shrink: 0; width: 62px; text-align: center; padding: 8px 4px; border-radius: 10px;
+    background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+  }
+  .title-chip .e { font-size: 17px; display: block; }
+  .title-chip .n { font-size: 9px; font-weight: 700; color: var(--app-ink); display: block; margin-top: 2px; line-height: 1.2; }
+
+  /* weekly report teaser */
+  .report-teaser .rt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .report-teaser .rt-head h3 { margin: 0; }
+  .report-teaser .rt-row { display: flex; gap: 18px; }
+  .report-teaser .rt-mini .t { font-size: 9.5px; color: var(--app-sub); }
+  .report-teaser .rt-mini .v { font-size: 13px; font-weight: 800; color: var(--app-accent); font-variant-numeric: tabular-nums; }
+
+  /* calendar */
+  .cal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2px 4px 12px; color: var(--app-accent); font-weight: 700; font-size: 14px;
+  }
+  .cal-head svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 0; text-align: center; }
+  .cal-dow { font-size: 10px; color: var(--app-sub); font-weight: 600; padding-bottom: 4px; }
+  .cal-day { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px 0; }
+  .cal-day .n {
+    width: 24px; height: 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--app-ink); font-variant-numeric: tabular-nums;
+  }
+  .cal-day.today .n { background: var(--app-accent); color: #fff; font-weight: 700; }
+  .cal-day .dot { width: 5px; height: 5px; border-radius: 999px; background: var(--app-accent); }
+  .cal-day .dot.off { background: transparent; }
+  .cal-day.blank .n { visibility: hidden; }
+
+  /* exercises list */
+  .seg {
+    display: flex; background: var(--app-surface); border-radius: 10px; padding: 3px; margin-bottom: 12px; gap: 2px;
+  }
+  .seg span {
+    flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; padding: 6px 0; border-radius: 8px; color: var(--app-sub);
+  }
+  .seg span.on { background: var(--app-bg); color: var(--app-ink); box-shadow: 0 1px 3px var(--app-shadow); }
+  .ex-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 4px; border-bottom: 1px solid var(--app-line);
+  }
+  .ex-row .name { font-size: 13.5px; color: var(--app-ink); }
+  .ex-row .part { font-size: 10.5px; color: var(--app-sub); margin-top: 2px; }
+  .ex-row .best { font-size: 12px; color: var(--app-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* progress */
+  .stat-row { display: flex; gap: 8px; }
+  .stat-tile { flex: 1; }
+  .stat-tile .t { font-size: 10.5px; color: var(--app-sub); margin-bottom: 2px; }
+  .stat-tile .v { font-size: 15px; font-weight: 800; color: var(--app-accent); font-variant-numeric: tabular-nums; }
+
+  /* settings */
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 4px; border-bottom: 1px solid var(--app-line); font-size: 13.5px; color: var(--app-ink);
+  }
+  .row .sub { font-size: 11px; color: var(--app-sub); margin-top: 2px; }
+  .switch { width: 40px; height: 24px; border-radius: 999px; position: relative; flex-shrink: 0; }
+  .switch.on { background: var(--app-accent); }
+  .switch.off { background: var(--app-line); }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; width: 20px; height: 20px; border-radius: 999px; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  .switch.on::after { right: 2px; }
+  .switch.off::after { left: 2px; }
+  .chip { font-size: 12.5px; color: var(--app-accent); font-weight: 700; }
+
+  /* ---------- controls panel ---------- */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 8px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ctrl-btn {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--studio-line);
+    background: var(--studio-card);
+    color: var(--studio-sub);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .15s ease;
+  }
+  .ctrl-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .ctrl-btn.active {
+    color: #fff;
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  .ctrl-btn:hover:not(.active) { border-color: var(--brand); color: var(--brand); }
+  .ctrl-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 2px;
+    background: var(--studio-card);
+    border: 1px solid var(--studio-line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .theme-toggle button {
+    all: unset; cursor: pointer; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; color: var(--studio-sub);
+  }
+  .theme-toggle button.on { background: var(--brand); color: #fff; }
+
+  .describe {
+    background: var(--studio-card);
+    border: 1px solid var(--studio-line);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .describe h2 {
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand);
+    margin: 0 0 10px; font-weight: 700;
+  }
+  .describe p { margin: 0; color: var(--studio-sub); font-size: 14px; line-height: 1.7; max-width: 60ch; }
+  .describe ul { margin: 10px 0 0; padding-left: 18px; color: var(--studio-sub); font-size: 13.5px; line-height: 1.8; }
+  .describe li strong { color: var(--studio-ink); }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--studio-line);
+    color: var(--studio-sub);
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed; top:16px; left:16px; z-index:999; font-size:13px; font-weight:700; color:#f2f5ff; background:rgba(18,23,42,0.85); border:1px solid rgba(255,255,255,0.15); padding:8px 14px; border-radius:999px; text-decoration:none; backdrop-filter:blur(6px);">← MuscleLog PRサイトへ</a>
+
+<div class="page">
+
+  <div class="masthead">
+    <div>
+      <p class="eyebrow">MuscleLog · UI Preview</p>
+      <h1>画面デザインのモックアップ</h1>
+      <p class="lede">Windows環境ではSwiftUI/SwiftDataをビルド実行できないため、実装済みのソースコードをもとに再現した静止画モックアップです。下のタブで実際の5画面を切り替えて確認できます。</p>
+    </div>
+    <div class="meta">iPhone 15 Pro 相当<br><strong>300 × 626pt</strong> 論理サイズ</div>
+  </div>
+
+  <div class="notice">
+    <span>ⓘ</span>
+    <span><b>これは実機ではなくHTML/CSSによる再現です。</b>実際の動作確認にはMac + Xcode + iOSシミュレータ（または実機）が必要です。レイアウト・配色・情報構成はSwiftコードの実装内容に忠実に再現しています。</span>
+  </div>
+
+  <div class="layout">
+
+    <div class="device-wrap">
+      <div class="phone" id="phone" data-app-theme="light">
+        <div class="phone-screen" id="screen">
+          <div class="island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="icons">
+              <svg viewBox="0 0 20 12"><rect x="0" y="5" width="3" height="6"/><rect x="5" y="3" width="3" height="8"/><rect x="10" y="1" width="3" height="10"/><rect x="15" y="0" width="4" height="11" rx="1.5"/></svg>
+            </span>
+          </div>
+
+          <div id="screen-content"></div>
+
+          <div class="tabbar" id="tabbar"></div>
+        </div>
+      </div>
+
+      <div class="theme-toggle" role="group" aria-label="アプリの配色テーマ">
+        <button id="theme-light" class="on" type="button">ライト</button>
+        <button id="theme-dark" type="button">ダーク</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="controls" id="controls" role="tablist" aria-label="画面選択"></div>
+
+      <div class="describe" id="describe"></div>
+
+      <div class="describe">
+        <h2>実装済みの主な機能</h2>
+        <ul>
+          <li><strong>今日の記録</strong> — 種目ごとにセット数・回数・重量(kg)を入力。セット追加で休憩タイマーが自動起動</li>
+          <li><strong>自動重量設定</strong> — 前回「目標到達」なら次回重量を自動で提案。プレート計算もワンタップ</li>
+          <li><strong>自動メニュー生成</strong> — 部位と使える時間から、ルールベースで今日の種目を提案（AI API不使用・端末内完結）</li>
+          <li><strong>カレンダー</strong> — 月表示で記録した日に青いドット。タップでその日の記録を閲覧・編集</li>
+          <li><strong>種目/ルーティン</strong> — 「胸の日」のように種目セットをテンプレート化し、当日は選ぶだけで開始</li>
+          <li><strong>進捗・週間レポート・ゲーム化</strong> — 重量推移、週間の総重量/カロリー、レベル・XP・称号を自動集計</li>
+          <li><strong>CSV出力</strong> — 月単位で日付・種目・セット・重量・回数をCSV化し共有シートで書き出し</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>MuscleLog — 筋力トレーニング記録アプリ</span>
+    <span>SwiftUI + SwiftData 実装のUIプレビュー</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ICONS = {
+    dumbbell: '<svg viewBox="0 0 24 24"><path d="M4 9v6M2 10v4M20 9v6M22 10v4M7 12h10M7 8v8M17 8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round"/></svg>',
+    chart: '<svg viewBox="0 0 24 24"><path d="M4 19V9M11 19V4M18 19v-7" stroke-linecap="round"/><path d="M3 19h18" stroke-linecap="round"/></svg>',
+    gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.9a7.6 7.6 0 0 0 0-3.8l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-3.3-1.9L13.4 2h-4l-.4 2.3a7.6 7.6 0 0 0-3.3 1.9l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3.8l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 3.3 1.9L9.4 22h4l.4-2.3a7.6 7.6 0 0 0 3.3-1.9l2.3 1 2-3.4-2-1.5Z" stroke-linejoin="round"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>',
+    share: '<svg viewBox="0 0 24 24"><path d="M12 3v13M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  var TABS = [
+    { id: "today", label: "今日", icon: "dumbbell" },
+    { id: "calendar", label: "カレンダー", icon: "calendar" },
+    { id: "exercises", label: "種目/ルーティン", icon: "list" },
+    { id: "progress", label: "進捗", icon: "chart" },
+    { id: "settings", label: "設定", icon: "gear" }
+  ];
+
+  var DESCRIPTIONS = {
+    today: "その日の記録画面。「去年の今頃との比較」で成長を実感でき、種目ごとに次回の目標重量を自動提案。前回の目標を達成すると重量アップ、未達なら同じ重量でレップアップを勧めます。プレート計算やメニュー提案もここから。",
+    calendar: "月表示のカレンダー。トレーニングを記録した日には青いドットが付き、どの日に鍛えたか一目でわかります。日付をタップするとその日の記録を開閉できます。",
+    exercises: "種目マスタとルーティン（テンプレート）の管理画面。「胸の日」のように種目セットを事前登録しておけば、当日はルーティンを選ぶだけで記録を開始できます。種目ごとに増量幅・目標レップ数も調整可能です。",
+    progress: "レベル・XP・連続記録日数・称号（ゲーム化要素）と、今週の総重量/筋トレ日数/消費カロリーのレポートを最上部に表示。その下で種目ごとの重量・ボリューム推移をグラフ確認できます。",
+    settings: "月単位のCSVエクスポート（UTF-8 BOM付き、共有シート経由）、インターバルタイマーの既定秒数、毎日のリマインダー通知、カロリー推定に使う体重を設定します。"
+  };
+
+  function buildToday() {
+    return (
+      '<div class="screen-nav-title">今日</div>' +
+      '<div class="screen-body">' +
+        '<div class="pr-toast">🎉 ベンチプレス で自己ベスト更新！</div>' +
+
+        '<div class="tip-card">' +
+          '<span class="glyph">✨</span>' +
+          '<div><div class="main">去年の今頃、ベンチプレスは45kgでした</div>' +
+          '<div class="sub">今は70kg — 25kg成長！</div></div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h3>ベンチプレス <small>自己ベスト 82.5kg</small></h3>' +
+          '<div class="tip-card success">' +
+            '<span class="glyph">✅</span>' +
+            '<div><div class="main">目標達成！次回は72.5kgを目指しましょう</div></div>' +
+          '</div>' +
+          '<table class="set-table">' +
+            '<tr><th>セット</th><th>重量(kg)</th><th>回数</th></tr>' +
+            '<tr><td class="num">1</td><td><span class="pill-input">70</span></td><td><span class="pill-input">10</span></td></tr>' +
+            '<tr><td class="num">2</td><td><span class="pill-input">75</span></td><td><span class="pill-input">8</span></td></tr>' +
+            '<tr><td class="num">3</td><td><span class="pill-input">82.5</span></td><td><span class="pill-input">5</span></td></tr>' +
+          '</table>' +
+          '<div class="btn-row">' +
+            '<span class="btn-ghost">' + ICONS.plus + ' セット追加</span>' +
+            '<span class="btn-ghost" style="color:var(--app-sub)">🧮 プレート計算</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h3>インクラインダンベルプレス</h3>' +
+          '<div class="tip-card">' +
+            '<span class="glyph">🎯</span>' +
+            '<div><div class="main">次回目標: 28kg × 6〜8回</div>' +
+            '<div class="sub">前回 26kg × 10回</div></div>' +
+          '</div>' +
+          '<table class="set-table">' +
+            '<tr><th>セット</th><th>重量(kg)</th><th>回数</th></tr>' +
+            '<tr><td class="num">1</td><td><span class="pill-input">24</span></td><td><span class="pill-input">12</span></td></tr>' +
+            '<tr><td class="num">2</td><td><span class="pill-input">26</span></td><td><span class="pill-input">10</span></td></tr>' +
+          '</table>' +
+          '<div class="btn-row">' +
+            '<span class="btn-ghost">' + ICONS.plus + ' セット追加</span>' +
+            '<span class="btn-ghost" style="color:var(--app-sub)">🧮 プレート計算</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<button class="btn btn-primary">' + ICONS.list + ' ルーティンから開始</button>' +
+        '<button class="btn btn-secondary">' + ICONS.plus + ' 種目を追加</button>' +
+        '<button class="btn btn-secondary" style="color:var(--app-sub);border-color:var(--app-line)">🪄 今日のメニューを提案してもらう</button>' +
+      '</div>'
+    );
+  }
+
+  function buildCalendar() {
+    var dows = ["日","月","火","水","木","金","土"];
+    var recorded = [1,3,5,6,8,10,11,13,15,17,18,20,22,24,25,27,29];
+    var today = 5;
+    var startOffset = 6; // 2026年8月1日は土曜 -> 週頭を日曜として6マス空ける
+    var html = '<div class="screen-nav-title">カレンダー</div>' +
+      '<div class="screen-body">' +
+      '<div class="cal-head">' +
+      '<span style="display:flex;align-items:center;gap:10px;width:100%;justify-content:space-between">' +
+      '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span>2026年8月</span>' +
+      '<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</span></div>' +
+      '<div class="cal-grid">';
+    dows.forEach(function (d) { html += '<div class="cal-dow">' + d + '</div>'; });
+    for (var i = 0; i < startOffset; i++) html += '<div class="cal-day blank"><div class="n">0</div><div class="dot off"></div></div>';
+    for (var d2 = 1; d2 <= 31; d2++) {
+      var isToday = d2 === today;
+      var hasDot = recorded.indexOf(d2) !== -1;
+      html += '<div class="cal-day' + (isToday ? ' today' : '') + '"><div class="n">' + d2 + '</div><div class="dot' + (hasDot ? '' : ' off') + '"></div></div>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function buildExercises() {
+    var items = [
+      ["ベンチプレス", "胸", "82.5kg"],
+      ["インクラインダンベルプレス", "胸", "28kg"],
+      ["デッドリフト", "背中", "140kg"],
+      ["懸垂", "背中", "12回"],
+      ["スクワット", "脚", "110kg"],
+      ["ショルダープレス", "肩", "45kg"]
+    ];
+    var html = '<div class="screen-nav-title">種目 / ルーティン</div>' +
+      '<div class="screen-body">' +
+      '<div class="seg"><span class="on">種目</span><span>ルーティン</span></div>';
+    items.forEach(function (it) {
+      html += '<div class="ex-row"><div><div class="name">' + it[0] + '</div><div class="part">' + it[1] + '</div></div><div class="best">' + it[2] + '</div></div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function buildProgress() {
+    // シンプルな折れ線チャートをJSでpolyline生成（手書きpathデータは使わない）
+    var data = [62, 65, 65, 70, 72, 75, 77.5, 80, 82.5];
+    var w = 260, h = 110, pad = 8;
+    var max = Math.max.apply(null, data), min = Math.min.apply(null, data);
+    var span = (max - min) || 1;
+    var pts = data.map(function (v, i) {
+      var x = pad + (i / (data.length - 1)) * (w - pad * 2);
+      var y = h - pad - ((v - min) / span) * (h - pad * 2);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    var last = pts[pts.length - 1].split(',');
+
+    var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="150" preserveAspectRatio="none" style="overflow:visible">' +
+      '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="var(--app-line)" stroke-width="1"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--app-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="4" fill="var(--app-accent)"/>' +
+      '</svg>';
+
+    var titles = [
+      ["🔥", "7日継続"],
+      ["🔥", "30日継続"],
+      ["🏆", "ベンチ100kg"],
+      ["💪", "胸神"]
+    ];
+    var titlesHtml = titles.map(function (t) {
+      return '<div class="title-chip"><span class="e">' + t[0] + '</span><span class="n">' + t[1] + '</span></div>';
+    }).join('');
+
+    return '<div class="screen-nav-title">進捗</div>' +
+      '<div class="screen-body">' +
+
+      '<div class="card level-card">' +
+        '<div class="lv-row">' +
+          '<div><div class="lv-num">Lv.35</div><div class="lv-xp">180 / 300 XP</div></div>' +
+          '<div class="streak"><div class="fire">🔥 42</div><div class="lbl">日連続</div></div>' +
+        '</div>' +
+        '<div class="xp-bar"><div class="xp-bar-fill" style="width:60%"></div></div>' +
+        '<div class="titles-scroll">' + titlesHtml + '</div>' +
+      '</div>' +
+
+      '<div class="card report-teaser">' +
+        '<div class="rt-head"><h3>今週のレポート</h3>' +
+        '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--app-sub);fill:none;stroke-width:2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+        '<div class="rt-row">' +
+          '<div class="rt-mini"><div class="t">総重量</div><div class="v">125,000kg</div></div>' +
+          '<div class="rt-mini"><div class="t">筋トレ日数</div><div class="v">4日</div></div>' +
+          '<div class="rt-mini"><div class="t">カロリー</div><div class="v">3,400kcal</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card"><h3 style="margin-bottom:2px">ベンチプレス <small>最大重量・過去3ヶ月</small></h3>' + svg + '</div>' +
+      '<div class="card">' +
+        '<h3>自己ベスト</h3>' +
+        '<div class="stat-row">' +
+          '<div class="stat-tile"><div class="t">最大重量</div><div class="v">82.5kg</div></div>' +
+          '<div class="stat-tile"><div class="t">最大回数</div><div class="v">10回</div></div>' +
+          '<div class="stat-tile"><div class="t">推定1RM</div><div class="v">96.3kg</div></div>' +
+        '</div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function buildSettings() {
+    return '<div class="screen-nav-title">設定</div>' +
+      '<div class="screen-body">' +
+      '<div class="card">' +
+        '<h3>CSVエクスポート</h3>' +
+        '<div class="row"><span>対象月</span><span class="chip">2026年8月</span></div>' +
+        '<button class="btn btn-secondary" style="margin-top:10px">この月をエクスポート</button>' +
+        '<button class="btn btn-primary">' + ICONS.share + ' 共有 / 保存する</button>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h3>インターバルタイマー</h3>' +
+        '<div class="row" style="border-bottom:none"><span>デフォルト休憩時間</span><span class="chip">90秒</span></div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h3>リマインダー通知</h3>' +
+        '<div class="row"><span>毎日リマインドする</span><div class="switch on"></div></div>' +
+        '<div class="row" style="border-bottom:none"><span>通知時刻</span><span class="chip">20:00</span></div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  var BUILDERS = {
+    today: buildToday,
+    calendar: buildCalendar,
+    exercises: buildExercises,
+    progress: buildProgress,
+    settings: buildSettings
+  };
+
+  var controls = document.getElementById("controls");
+  var tabbar = document.getElementById("tabbar");
+  var screenContent = document.getElementById("screen-content");
+  var describe = document.getElementById("describe");
+
+  TABS.forEach(function (tab) {
+    var cbtn = document.createElement("button");
+    cbtn.className = "ctrl-btn";
+    cbtn.type = "button";
+    cbtn.dataset.tab = tab.id;
+    cbtn.setAttribute("role", "tab");
+    cbtn.innerHTML = ICONS[tab.icon] + '<span>' + tab.label + '</span>';
+    cbtn.addEventListener("click", function () { selectTab(tab.id); });
+    controls.appendChild(cbtn);
+
+    var tbtn = document.createElement("button");
+    tbtn.className = "tab-btn";
+    tbtn.type = "button";
+    tbtn.dataset.tab = tab.id;
+    tbtn.innerHTML = ICONS[tab.icon] + '<span>' + tab.label + '</span>';
+    tbtn.addEventListener("click", function () { selectTab(tab.id); });
+    tabbar.appendChild(tbtn);
+  });
+
+  function selectTab(id) {
+    screenContent.innerHTML = BUILDERS[id]();
+    describe.innerHTML = '<h2>' + labelFor(id) + '画面について</h2><p>' + DESCRIPTIONS[id] + '</p>';
+
+    Array.prototype.forEach.call(controls.children, function (el) {
+      el.classList.toggle("active", el.dataset.tab === id);
+    });
+    Array.prototype.forEach.call(tabbar.children, function (el) {
+      el.classList.toggle("active", el.dataset.tab === id);
+    });
+  }
+
+  function labelFor(id) {
+    var found = TABS.filter(function (t) { return t.id === id; })[0];
+    return found ? found.label : "";
+  }
+
+  var phone = document.getElementById("phone");
+  var lightBtn = document.getElementById("theme-light");
+  var darkBtn = document.getElementById("theme-dark");
+  lightBtn.addEventListener("click", function () {
+    phone.dataset.appTheme = "light";
+    lightBtn.classList.add("on"); darkBtn.classList.remove("on");
+  });
+  darkBtn.addEventListener("click", function () {
+    phone.dataset.appTheme = "dark";
+    darkBtn.classList.add("on"); lightBtn.classList.remove("on");
+  });
+
+  selectTab("today");
+})();
+</script>
+
+</body>
+</html>

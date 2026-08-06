@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<title>MuscleLog — 機能マップ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="筋トレ記録アプリ MuscleLog の全機能を図解した機能マップ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MuscleLog — 機能マップ">
+<meta property="og:description" content="筋トレ記録アプリ MuscleLog の全機能を図解した機能マップ。">
+<meta property="og:image" content="https://calpis856.github.io/musclelog-pr-site/promo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calpis856.github.io/musclelog-pr-site/promo.png">
+<style>
+  :root {
+    --bg: #eef1f8;
+    --bg-2: #e2e7f4;
+    --ink: #1b2033;
+    --sub: #5a6178;
+    --line: #d3d9ec;
+    --card: #ffffff;
+    --accent: #0a6cff;
+    --accent-soft: #64a6ff;
+    --accent-new: #b6740c;
+    --accent-new-bg: rgba(182, 116, 12, 0.1);
+    --accent-bg: rgba(10, 108, 255, 0.08);
+    --mono: "SF Mono", "Menlo", "Consolas", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0e16;
+      --bg-2: #10131f;
+      --ink: #eef0fb;
+      --sub: #9aa0c0;
+      --line: #262b42;
+      --card: #151827;
+      --accent: #4c9cff;
+      --accent-soft: #7fb8ff;
+      --accent-new: #ffb84d;
+      --accent-new-bg: rgba(255, 184, 77, 0.14);
+      --accent-bg: rgba(76, 156, 255, 0.12);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0e16; --bg-2: #10131f; --ink: #eef0fb; --sub: #9aa0c0; --line: #262b42; --card: #151827;
+    --accent: #4c9cff; --accent-soft: #7fb8ff; --accent-new: #ffb84d;
+    --accent-new-bg: rgba(255, 184, 77, 0.14); --accent-bg: rgba(76, 156, 255, 0.12);
+  }
+  :root[data-theme="light"] {
+    --bg: #eef1f8; --bg-2: #e2e7f4; --ink: #1b2033; --sub: #5a6178; --line: #d3d9ec; --card: #ffffff;
+    --accent: #0a6cff; --accent-soft: #64a6ff; --accent-new: #b6740c;
+    --accent-new-bg: rgba(182, 116, 12, 0.1); --accent-bg: rgba(10, 108, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; overflow-x: hidden; }
+  body {
+    background: radial-gradient(1100px 560px at 12% -8%, var(--bg-2), transparent 60%), var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "SF Pro Text", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+  }
+
+  .page { max-width: 1280px; margin: 0 auto; padding: 52px 24px 72px; }
+
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.2; margin: 0 0 12px; text-wrap: balance; letter-spacing: -0.01em; }
+  .lede { max-width: 68ch; color: var(--sub); font-size: 15px; line-height: 1.7; margin: 0 0 36px; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+    padding: 10px 16px; margin-bottom: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    font-size: 12.5px; color: var(--sub); width: fit-content;
+  }
+  .legend .item { display: flex; align-items: center; gap: 7px; }
+  .legend .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--sub); flex-shrink: 0; }
+  .legend .star { color: var(--accent-new); font-size: 13px; }
+
+  figure { margin: 0 0 52px; }
+  figure svg {
+    display: block;
+    background: transparent;
+  }
+  .diagram-frame {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; overflow-x: auto;
+  }
+  figcaption {
+    margin-top: 12px; font-size: 13px; color: var(--sub); line-height: 1.6; max-width: 70ch;
+  }
+  figcaption strong { color: var(--ink); }
+
+  svg text { fill: currentColor; font-family: -apple-system, "SF Pro Text", "Hiragino Sans", "Yu Gothic", sans-serif; }
+  .lbl-core { fill: var(--ink); }
+  .lbl-new { fill: var(--accent-new); font-weight: 700; }
+  .lbl-sub { fill: var(--sub); font-size: 10.5px; }
+  .lbl-mono { font-family: var(--mono); fill: var(--sub); font-size: 10.5px; }
+  .card-title { fill: var(--ink); font-weight: 700; font-size: 13.5px; }
+  .card-rect { fill: var(--card); stroke: var(--line); }
+  .row-core { fill: var(--bg); }
+  .row-new { fill: var(--accent-new-bg); }
+  .icon-stroke { stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-circle-bg { fill: var(--accent-bg); stroke: none; }
+
+  footer {
+    margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--sub); font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed; top:16px; left:16px; z-index:999; font-size:13px; font-weight:700; color:#f2f5ff; background:rgba(18,23,42,0.85); border:1px solid rgba(255,255,255,0.15); padding:8px 14px; border-radius:999px; text-decoration:none; backdrop-filter:blur(6px);">← MuscleLog PRサイトへ</a>
+
+<div class="page">
+
+  <p class="eyebrow">MuscleLog · Feature Map</p>
+  <h1>アプリの機能マップ</h1>
+  <p class="lede">5つのタブに何が入っているか、そして「元からのMVP機能」と「今回追加した6つのスマート機能」がどこに配置されているかを1枚で示します。下の図はスマホの画面ではなく、機能同士の関係を表した構造図です。</p>
+
+  <div class="legend">
+    <span class="item"><span class="dot"></span>元からの機能</span>
+    <span class="item"><span class="star">✦</span>今回追加したスマート機能</span>
+  </div>
+
+  <figure>
+    <div class="diagram-frame">
+      <svg viewBox="0 0 1160 320" width="1160" height="320" role="img" aria-label="5つのタブ(今日・カレンダー・種目/ルーティン・進捗・設定)それぞれに含まれる機能の一覧図。今日タブには6機能、進捗タブには4機能があり、そのうち複数が新規追加のスマート機能である。">
+
+        <!-- Column 1: 今日 -->
+        <g transform="translate(20,0)">
+          <rect class="card-rect" x="0" y="20" width="210" height="278" rx="14" stroke-width="1"/>
+          <circle cx="26" cy="42" r="14" class="icon-circle-bg"/>
+          <g class="icon-stroke">
+            <line x1="19" y1="42" x2="33" y2="42"/>
+            <rect x="15" y="38" width="5" height="8" rx="1"/>
+            <rect x="30" y="38" width="5" height="8" rx="1"/>
+          </g>
+          <text x="50" y="38" class="card-title">今日</text>
+          <text x="50" y="52" class="lbl-sub">その日の記録画面</text>
+
+          <!-- rows -->
+          <g>
+            <rect class="row-core" x="12" y="76" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="90" r="3.5" class="lbl-core"/>
+            <text x="40" y="94" class="lbl-core" font-size="12.5">重量・回数を記録</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="112" width="186" height="28" rx="8"/>
+            <text x="22" y="131" class="star lbl-new" font-size="13">✦</text>
+            <text x="40" y="130" class="lbl-new" font-size="12.5">去年の今日と比較</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="148" width="186" height="28" rx="8"/>
+            <text x="22" y="167" class="lbl-new" font-size="13">✦</text>
+            <text x="40" y="166" class="lbl-new" font-size="12.5">次回重量を自動提案</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="184" width="186" height="28" rx="8"/>
+            <text x="22" y="203" class="lbl-new" font-size="13">✦</text>
+            <text x="40" y="202" class="lbl-new" font-size="12.5">プレート計算</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="220" width="186" height="28" rx="8"/>
+            <text x="22" y="239" class="lbl-new" font-size="13">✦</text>
+            <text x="40" y="238" class="lbl-new" font-size="12.5">メニュー自動提案</text>
+          </g>
+          <g>
+            <rect class="row-core" x="12" y="256" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="270" r="3.5" class="lbl-core"/>
+            <text x="40" y="274" class="lbl-core" font-size="12.5">休憩タイマー</text>
+          </g>
+        </g>
+
+        <!-- Column 2: カレンダー -->
+        <g transform="translate(248,0)">
+          <rect class="card-rect" x="0" y="20" width="210" height="98" rx="14" stroke-width="1"/>
+          <circle cx="26" cy="42" r="14" class="icon-circle-bg"/>
+          <g class="icon-stroke">
+            <rect x="18" y="35" width="16" height="14" rx="2"/>
+            <line x1="18" y1="40" x2="34" y2="40"/>
+            <line x1="22" y1="33" x2="22" y2="37"/>
+            <line x1="30" y1="33" x2="30" y2="37"/>
+          </g>
+          <text x="50" y="38" class="card-title">カレンダー</text>
+          <text x="50" y="52" class="lbl-sub">月表示・記録の閲覧</text>
+
+          <g>
+            <rect class="row-core" x="12" y="76" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="90" r="3.5" class="lbl-core"/>
+            <text x="40" y="94" class="lbl-core" font-size="12.5">記録日をドット表示</text>
+          </g>
+          <g>
+            <rect class="row-core" x="12" y="112" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="126" r="3.5" class="lbl-core"/>
+            <text x="40" y="130" class="lbl-core" font-size="12.5">日別に記録を編集</text>
+          </g>
+        </g>
+
+        <!-- Column 3: 種目/ルーティン -->
+        <g transform="translate(476,0)">
+          <rect class="card-rect" x="0" y="20" width="210" height="98" rx="14" stroke-width="1"/>
+          <circle cx="26" cy="42" r="14" class="icon-circle-bg"/>
+          <g class="icon-stroke">
+            <line x1="19" y1="37" x2="33" y2="37"/>
+            <line x1="19" y1="42" x2="33" y2="42"/>
+            <line x1="19" y1="47" x2="33" y2="47"/>
+          </g>
+          <text x="50" y="38" class="card-title">種目/ルーティン</text>
+          <text x="50" y="52" class="lbl-sub">マスタ・テンプレート管理</text>
+
+          <g>
+            <rect class="row-core" x="12" y="76" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="90" r="3.5" class="lbl-core"/>
+            <text x="40" y="94" class="lbl-core" font-size="12.5">種目マスタを管理</text>
+          </g>
+          <g>
+            <rect class="row-core" x="12" y="112" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="126" r="3.5" class="lbl-core"/>
+            <text x="40" y="130" class="lbl-core" font-size="12.5">ルーティンで一括開始</text>
+          </g>
+        </g>
+
+        <!-- Column 4: 進捗 -->
+        <g transform="translate(704,0)">
+          <rect class="card-rect" x="0" y="20" width="210" height="206" rx="14" stroke-width="1"/>
+          <circle cx="26" cy="42" r="14" class="icon-circle-bg"/>
+          <g>
+            <rect x="18" y="43" width="3" height="6" fill="var(--ink)"/>
+            <rect x="24" y="39" width="3" height="10" fill="var(--ink)"/>
+            <rect x="30" y="35" width="3" height="14" fill="var(--ink)"/>
+          </g>
+          <text x="50" y="38" class="card-title">進捗</text>
+          <text x="50" y="52" class="lbl-sub">グラフ・実績・レポート</text>
+
+          <g>
+            <rect class="row-core" x="12" y="76" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="90" r="3.5" class="lbl-core"/>
+            <text x="40" y="94" class="lbl-core" font-size="12.5">重量推移をグラフ化</text>
+          </g>
+          <g>
+            <rect class="row-core" x="12" y="112" width="186" height="28" rx="8"/>
+            <circle cx="26" cy="126" r="3.5" class="lbl-core"/>
+            <text x="40" y="130" class="lbl-core" font-size="12.5">自己ベストを自動検出</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="148" width="186" height="28" rx="8"/>
+            <text x="22" y="167" class="lbl-new" font-size="13">✦</text>
+            <text x="40" y="166" class="lbl-new" font-size="12.5">レベル・XP・称号</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="184" width="186" height="28" rx="8"/>
+            <text x="22" y="203" class="lbl-new" font-size="13">✦</text>
+            <text x="40" y="202" class="lbl-new" font-size="12.5">週間レポート共有</text>
+          </g>
+        </g>
+
+        <!-- Column 5: 設定 -->
+        <g transform="translate(932,0)">
+          <rect class="card-rect" x="0" y="20" width="208" height="206" rx="14" stroke-width="1"/>
+          <circle cx="26" cy="42" r="14" class="icon-circle-bg"/>
+          <g class="icon-stroke">
+            <line x1="18" y1="36" x2="34" y2="36"/>
+            <line x1="18" y1="42" x2="34" y2="42"/>
+            <line x1="18" y1="48" x2="34" y2="48"/>
+          </g>
+          <circle cx="24" cy="36" r="2.6" style="fill:var(--ink);stroke:none"/>
+          <circle cx="29" cy="42" r="2.6" style="fill:var(--ink);stroke:none"/>
+          <circle cx="22" cy="48" r="2.6" style="fill:var(--ink);stroke:none"/>
+          <text x="50" y="38" class="card-title">設定</text>
+          <text x="50" y="52" class="lbl-sub">出力・通知・各種既定値</text>
+
+          <g>
+            <rect class="row-core" x="12" y="76" width="184" height="28" rx="8"/>
+            <circle cx="26" cy="90" r="3.5" class="lbl-core"/>
+            <text x="40" y="94" class="lbl-core" font-size="12.5">CSV書き出し</text>
+          </g>
+          <g>
+            <rect class="row-core" x="12" y="112" width="184" height="28" rx="8"/>
+            <circle cx="26" cy="126" r="3.5" class="lbl-core"/>
+            <text x="40" y="130" class="lbl-core" font-size="12.5">タイマー既定値</text>
+          </g>
+          <g>
+            <rect class="row-core" x="12" y="148" width="184" height="28" rx="8"/>
+            <circle cx="26" cy="162" r="3.5" class="lbl-core"/>
+            <text x="40" y="166" class="lbl-core" font-size="12.5">通知リマインダー</text>
+          </g>
+          <g>
+            <rect class="row-new" x="12" y="184" width="184" height="28" rx="8"/>
+            <text x="22" y="203" class="lbl-new" font-size="13">✦</text>
+            <text x="40" y="202" class="lbl-new" font-size="12.5">体重(カロリー用)</text>
+          </g>
+        </g>
+
+      </svg>
+    </div>
+    <figcaption><strong>図1.</strong> 5タブそれぞれに何が入っているか。オレンジの✦が今回追加した6つのスマート機能（去年の今日と比較・自動重量設定・プレート計算・メニュー自動提案・ゲーム化・週間レポート）で、いずれも既存タブの中に組み込まれており、タブ数は5のまま増えていません。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="diagram-frame">
+      <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="1回のセット記録(重量×回数)が、自己ベスト更新・次回重量提案・レベルXP加算・週間レポート集計という4つの自動処理に同時に反映される仕組みを示す図。">
+
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--sub)"/>
+          </marker>
+        </defs>
+
+        <!-- input box -->
+        <rect x="20" y="160" width="190" height="80" rx="14" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="115" y="196" text-anchor="middle" class="card-title" fill="var(--accent)" font-size="14">1セットを記録</text>
+        <text x="115" y="215" text-anchor="middle" class="lbl-sub" font-size="11.5">重量(kg) × 回数</text>
+
+        <!-- fan-out lines -->
+        <g stroke="var(--sub)" stroke-width="1.3" fill="none" marker-end="url(#arrow)">
+          <path d="M210,180 L300,48"/>
+          <path d="M210,195 L300,142"/>
+          <path d="M210,205 L300,236"/>
+          <path d="M210,220 L300,330"/>
+        </g>
+
+        <!-- process boxes -->
+        <g>
+          <rect class="card-rect" x="300" y="10" width="440" height="76" rx="14" stroke-width="1"/>
+          <text x="322" y="38" class="card-title" font-size="13.5">自己ベスト(PR)を更新</text>
+          <text x="322" y="55" class="lbl-mono">PRService</text>
+          <text x="718" y="46" text-anchor="end" class="lbl-sub" font-size="11.5">→ 今日 / 進捗に表示</text>
+        </g>
+
+        <g>
+          <rect class="card-rect" x="300" y="104" width="440" height="76" rx="14" stroke-width="1"/>
+          <text x="322" y="132" class="card-title" font-size="13.5">次回の目標重量を計算</text>
+          <text x="322" y="149" class="lbl-mono">WeightSuggestionService</text>
+          <text x="718" y="140" text-anchor="end" class="lbl-sub" font-size="11.5">→ 今日に表示</text>
+        </g>
+
+        <g>
+          <rect class="card-rect" x="300" y="198" width="440" height="76" rx="14" stroke-width="1"/>
+          <text x="322" y="226" class="card-title" font-size="13.5">XP・レベル・称号を加算</text>
+          <text x="322" y="243" class="lbl-mono">GamificationService</text>
+          <text x="718" y="234" text-anchor="end" class="lbl-sub" font-size="11.5">→ 進捗に表示</text>
+        </g>
+
+        <g>
+          <rect class="card-rect" x="300" y="292" width="440" height="76" rx="14" stroke-width="1"/>
+          <text x="322" y="320" class="card-title" font-size="13.5">週の総重量・カロリーに集計</text>
+          <text x="322" y="337" class="lbl-mono">WeeklyReportService</text>
+          <text x="718" y="328" text-anchor="end" class="lbl-sub" font-size="11.5">→ 進捗に表示</text>
+        </g>
+
+      </svg>
+    </div>
+    <figcaption><strong>図2.</strong> ユーザーが行うのは重量と回数を入力するだけですが、その1件のデータが4つのサービスに同時に流れ、自己ベスト更新・次回重量の提案・ゲーム化要素・週間レポートを別々に計算しています。追加の入力作業は発生しません。</figcaption>
+  </figure>
+
+  <footer>MuscleLog — 筋力トレーニング記録アプリの機能マップ</footer>
+
+</div>
+
+</body>
+</html>
